@@ -4,8 +4,6 @@ TechShop – Mini Marketplace
 
 Loja virtual de tecnologia e acessórios (teclado, headset, rato, monitor, livro e mochila), feita como Projeto Final Integrador.
 
-Site: https://lucassamuel83.github.io/minimarketplace/
-
 O que o site faz
 Mostra os produtos com imagem, nome e preço, criados com JavaScript
 Tem um carrinho onde se adicionam e removem itens e se vê o total
