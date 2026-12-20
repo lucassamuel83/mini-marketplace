@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechShop | Mini Marketplace</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <h1>TechShop</h1>
+    <p>Tecnologia e acessórios para o teu dia a dia</p>
+  </header>
+
+  <main class="layout">
+    <section id="vitrine" aria-label="Catálogo de produtos"></section>
+
+    <aside id="carrinho" aria-label="Carrinho de compras">
+      <h2>Carrinho</h2>
+      <p id="carrinho-vazio" class="vazio">O carrinho está vazio.</p>
+      <ul id="lista-carrinho"></ul>
+      <p class="total">Total: <strong id="total-carrinho">R$ 0,00</strong></p>
+      <button id="btn-finalizar" type="button" disabled>Finalizar Compra</button>
+      <p id="msg-carrinho" class="feedback" role="status"></p>
+    </aside>
+  </main>
+
+  <section id="checkout" class="checkout" hidden aria-label="Checkout">
+    <h2>Checkout</h2>
+    <p class="resumo">Valor total a pagar: <strong id="total-checkout">R$ 0,00</strong></p>
+
+    <form id="form-checkout" novalidate>
+      <div class="linha-cep">
+        <div class="campo">
+          <label for="input-cep">CEP</label>
+          <input id="input-cep" type="text" inputmode="numeric" maxlength="9" placeholder="01001000" autocomplete="postal-code">
+        </div>
+        <button id="btn-buscar-cep" type="button">Buscar CEP</button>
+      </div>
+      <p id="msg-cep" class="feedback" role="status"></p>
+
+      <div class="campo">
+        <label for="input-rua">Logradouro (Rua)</label>
+        <input id="input-rua" type="text" required>
+      </div>
+      <div class="campo">
+        <label for="input-bairro">Bairro</label>
+        <input id="input-bairro" type="text" required>
+      </div>
+      <div class="campo">
+        <label for="input-cidade">Cidade/UF</label>
+        <input id="input-cidade" type="text" required>
+      </div>
+      <div class="campo">
+        <label for="input-numero">Número</label>
+        <input id="input-numero" type="text" required>
+      </div>
+
+      <button id="btn-confirmar" type="submit">Confirmar Pedido</button>
+    </form>
+  </section>
+
+  <section id="confirmacao" class="confirmacao" hidden aria-live="polite">
+    <p id="msg-confirmacao"></p>
+  </section>
+
+  <footer class="rodape">
+    <p>&copy; 2026 TechShop &mdash; Projeto Final Integrador</p>
+  </footer>
+</body>
+</html>

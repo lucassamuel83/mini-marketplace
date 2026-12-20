@@ -1,1 +1,1 @@
-# mini-marketplace
+# minimarketplace

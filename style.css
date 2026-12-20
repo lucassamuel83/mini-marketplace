@@ -1,0 +1,279 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --cor-primaria: #4f46e5;
+  --cor-primaria-escura: #3730a3;
+  --cor-fundo: #f4f5fa;
+  --cor-texto: #1f2430;
+  --cor-borda: #dfe2ec;
+  --cor-erro: #c0262d;
+  --cor-ok: #15803d;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  background: var(--cor-primaria);
+  color: #fff;
+  transition: background 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background: var(--cor-primaria-escura);
+}
+
+button:disabled {
+  background: #b8bbd0;
+  cursor: not-allowed;
+}
+
+.topo {
+  background: var(--cor-primaria);
+  color: #fff;
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+
+.layout {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+#vitrine {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.card-corpo {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.card h3 {
+  font-size: 1.05rem;
+}
+
+.preco {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--cor-primaria);
+  margin-top: auto;
+}
+
+#carrinho {
+  width: 320px;
+  background: #fff;
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  padding: 1rem;
+  position: sticky;
+  top: 1rem;
+}
+
+#carrinho h2 {
+  margin-bottom: 0.75rem;
+}
+
+#lista-carrinho {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+#lista-carrinho li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.item-info {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.95rem;
+}
+
+.item-info span {
+  color: #555b6e;
+  font-size: 0.85rem;
+}
+
+.btn-remover {
+  background: #fff;
+  color: var(--cor-erro);
+  border: 1px solid var(--cor-erro);
+  padding: 0.3rem 0.6rem;
+  font-size: 0.85rem;
+}
+
+.btn-remover:hover:not(:disabled) {
+  background: var(--cor-erro);
+  color: #fff;
+}
+
+.vazio {
+  color: #6b7083;
+  margin-bottom: 1rem;
+}
+
+.total {
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+}
+
+#btn-finalizar {
+  width: 100%;
+}
+
+.feedback {
+  min-height: 1.4rem;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.feedback.erro {
+  color: var(--cor-erro);
+}
+
+.feedback.ok {
+  color: var(--cor-ok);
+}
+
+.checkout,
+.confirmacao {
+  max-width: 600px;
+  margin: 0 auto 1.5rem;
+  background: #fff;
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.confirmacao {
+  border-color: var(--cor-ok);
+  color: var(--cor-ok);
+  font-weight: 600;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.resumo {
+  margin: 0.5rem 0 1rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.9rem;
+  flex: 1;
+}
+
+.campo input {
+  font: inherit;
+  padding: 0.6rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  width: 100%;
+}
+
+.campo input:focus {
+  outline: 2px solid var(--cor-primaria);
+  border-color: transparent;
+}
+
+.linha-cep {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+.linha-cep button {
+  margin-bottom: 0.9rem;
+}
+
+#btn-confirmar {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.rodape {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  color: #6b7083;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 800px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  #carrinho {
+    width: 100%;
+    position: static;
+  }
+
+  #vitrine {
+    width: 100%;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  .linha-cep {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .linha-cep button {
+    margin-bottom: 0;
+  }
+}
